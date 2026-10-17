@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171417">
+  <meta name="description" content="A focused stock tracking desk with fast symbol search and at-a-glance market data.">
+  <title>Market Desk — Stock Tracker</title>
+  <link rel="stylesheet" href="/styles-research.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Market Desk home">
+        <span class="brand-glyph" aria-hidden="true">M<span>·</span>D</span>
+        <span class="brand-type"><strong>MARKET / DESK</strong><small>EQUITY OBSERVATION SYSTEM</small></span>
+      </a>
+      <div class="search-wrap">
+        <label class="search-box" for="search">
+          <span class="search-prefix" aria-hidden="true">QUERY /</span>
+          <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Company name or ticker symbol" aria-label="Search company or ticker" aria-expanded="false" aria-controls="search-results">
+          <kbd>/</kbd>
+        </label>
+        <div class="search-results hidden" id="search-results" role="listbox" aria-label="Stock search results"></div>
+      </div>
+      <div class="topbar-right">
+        <span class="session-clock" id="clock"></span>
+        <span class="mode-chip" id="mode-chip"><span class="status-dot"></span> CONNECTING</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Watchlist">
+        <div class="side-heading">
+          <div>
+            <div class="eyebrow">INDEX / 01</div>
+            <h2>Observed securities</h2>
+          </div>
+          <span class="count-badge" id="watch-count">00</span>
+        </div>
+        <div class="watchlist" id="watchlist"></div>
+        <div class="side-foot">
+          <div class="foot-icon" aria-hidden="true">i</div>
+          <p>Local instrument register. Search a ticker to add a record; entries remain in this browser.</p>
+        </div>
+      </aside>
+
+      <main class="main" id="main">
+        <div class="page-heading">
+          <div class="breadcrumb"><span>RESEARCH DESK</span><span class="separator">/</span><span>EQUITIES</span><span class="separator">/</span><strong id="crumb-symbol">AAPL</strong></div>
+          <div class="heading-actions">
+            <span id="data-age" class="data-age">—</span>
+            <button class="icon-button" id="refresh-button" title="Refresh data" aria-label="Refresh data">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.1M20 4v7h-7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="notice hidden" id="notice" role="status"></div>
+
+        <section class="quote-block" aria-labelledby="stock-name">
+          <div class="section-kicker"><span>01 / INSTRUMENT RECORD</span><span>PRIMARY LISTING</span></div>
+          <div class="identity-row">
+            <div class="identity">
+              <div class="symbol-tile" id="symbol-tile">A</div>
+              <div>
+                <div class="identity-symbol" id="identity-symbol">AAPL <span id="exchange">NASDAQ</span></div>
+                <h1 id="stock-name">Apple Inc.</h1>
+              </div>
+            </div>
+            <button class="watch-button" id="watch-button" type="button" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.7 14.5 8.8l5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg>
+              <span>Watching</span>
+            </button>
+          </div>
+          <div class="price-row">
+            <div class="price-main"><div class="price-overline">LAST REPORTED PRICE</div><div class="price" id="price">—</div></div>
+            <div class="change" id="change">—</div>
+          </div>
+          <div class="price-caption"><span id="currency">USD</span><span class="caption-separator">•</span><span id="market-state">Latest available</span><span class="caption-separator">•</span><span id="quote-time">Awaiting data</span></div>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel chart-panel" aria-labelledby="chart-heading">
+            <div class="panel-head chart-head">
+              <div>
+                <div class="eyebrow">02 / HISTORICAL SERIES</div>
+                <h2 id="chart-heading">Price history</h2>
+              </div>
+              <div class="range-controls" role="group" aria-label="Chart range">
+                <button data-range="1D" type="button">1D</button>
+                <button data-range="1W" type="button">1W</button>
+                <button data-range="1M" type="button" class="active" aria-pressed="true">1M</button>
+                <button data-range="3M" type="button">3M</button>
+                <button data-range="1Y" type="button">1Y</button>
+              </div>
+            </div>
+            <div class="chart-meta"><span id="range-label">PAST MONTH</span><span id="chart-move">—</span></div>
+            <div class="chart-wrap" id="chart-wrap">
+              <svg id="price-chart" viewBox="0 0 800 280" preserveAspectRatio="none" role="img" aria-label="Stock price history chart"></svg>
+              <div class="chart-loading hidden" id="chart-loading">Loading price history…</div>
+            </div>
+            <div class="chart-axis"><span id="axis-start">—</span><span id="axis-middle">—</span><span id="axis-end">—</span></div>
+            <p class="chart-note" id="chart-note">Historical prices are shown at the selected interval.</p>
+          </section>
+
+          <section class="panel snapshot-panel" aria-labelledby="snapshot-heading">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow">03 / SESSION DATA</div>
+                <h2 id="snapshot-heading">Market measures</h2>
+              </div>
+            </div>
+            <dl class="stats" id="stats">
+              <div><dt>Open</dt><dd id="stat-open">—</dd></div>
+              <div><dt>Previous close</dt><dd id="stat-prev">—</dd></div>
+              <div><dt>Day range</dt><dd id="stat-day">—</dd></div>
+              <div><dt>Volume</dt><dd id="stat-volume">—</dd></div>
+              <div><dt>Avg. volume</dt><dd id="stat-avg-volume">—</dd></div>
+              <div><dt>52-week range</dt><dd id="stat-year">—</dd></div>
+            </dl>
+            <div class="range-position">
+              <div class="range-position-head"><span>52-WEEK POSITION</span><strong id="year-position">—</strong></div>
+              <div class="range-track"><span id="year-marker"></span></div>
+              <div class="range-ends"><span id="year-min">—</span><span id="year-max">—</span></div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="main-footer"><span id="source-label">DATA SOURCE: —</span><span>M/D · OBSERVATION RECORD&nbsp;&nbsp; / &nbsp;&nbsp;Quotes may be delayed. For research use only.</span></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
