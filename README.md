@@ -1,4 +1,4 @@
-# Market Desk
+# Seer
 
 A focused, local stock tracking web app. Search symbols, inspect a quote and price chart, and keep a browser-local watchlist. No framework, build step, or package installation is needed; Node.js 18 or newer runs the static UI and a small API proxy.
 
@@ -9,7 +9,7 @@ A focused, local stock tracking web app. Search symbols, inspect a quote and pri
 ## Start
 
 ```powershell
-cd stock-tracker
+cd seer
 npm start
 ```
 

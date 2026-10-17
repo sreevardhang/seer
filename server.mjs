@@ -216,7 +216,7 @@ export function createApp({ apiKey = process.env.TWELVE_DATA_API_KEY?.trim(), fe
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT) || 3000;
   http.createServer(createApp()).listen(port, '127.0.0.1', () => {
-    console.log(`Stock Tracker running at http://127.0.0.1:${port}`);
+    console.log(`Seer running at http://127.0.0.1:${port}`);
     console.log(process.env.TWELVE_DATA_API_KEY ? 'Live Twelve Data mode' : 'Sample data mode — add TWELVE_DATA_API_KEY to .env for live data');
   });
 }

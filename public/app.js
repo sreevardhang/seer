@@ -1,8 +1,8 @@
 const $ = id => document.getElementById(id);
 const state = {
   mode: 'demo', symbol: 'AAPL', range: '1M', quote: null, series: [],
-  watchlist: readStore('market-desk.watchlist', ['AAPL', 'MSFT', 'NVDA', 'GOOGL']),
-  lastQuotes: readStore('market-desk.last-quotes', {}),
+  watchlist: readStore('seer.watchlist', readStore('market-desk.watchlist', ['AAPL', 'MSFT', 'NVDA', 'GOOGL'])),
+  lastQuotes: readStore('seer.last-quotes', readStore('market-desk.last-quotes', {})),
   searchResults: [], searchIndex: -1, searchTimer: null, requestId: 0,
 };
 const rangeNames = { '1D': 'TODAY', '1W': 'PAST WEEK', '1M': 'PAST MONTH', '3M': 'PAST 3 MONTHS', '1Y': 'PAST YEAR' };
@@ -231,7 +231,7 @@ async function loadStock(refresh = false) {
     state.quote = data.quote;
     state.series = data.series || [];
     state.lastQuotes[state.symbol] = { ...data.quote, mode: data.mode, lastSeen: Date.now() };
-    writeStore('market-desk.last-quotes', state.lastQuotes);
+    writeStore('seer.last-quotes', state.lastQuotes);
     renderQuote(); renderChart();
     $('data-age').textContent = data.mode === 'demo' ? 'SAMPLE DATA' : data.stale ? 'STALE CACHE' : data.cached ? 'CACHED DATA' : 'JUST UPDATED';
     $('source-label').textContent = data.mode === 'demo' ? 'DATA SOURCE: ILLUSTRATIVE SAMPLE' : 'DATA SOURCE: TWELVE DATA';
@@ -369,7 +369,7 @@ $('refresh-button').addEventListener('click', () => loadStock(true));
 $('watch-button').addEventListener('click', () => {
   if (state.watchlist.includes(state.symbol)) state.watchlist = state.watchlist.filter(symbol => symbol !== state.symbol);
   else state.watchlist = [...state.watchlist, state.symbol].slice(0, 25);
-  writeStore('market-desk.watchlist', state.watchlist);
+  writeStore('seer.watchlist', state.watchlist);
   updateWatchButton(); renderWatchlist();
 });
 init();
