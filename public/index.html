@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="document">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171417">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="A focused stock tracking desk with fast symbol search and at-a-glance market data.">
   <title>Seer — Stock Research</title>
-  <link rel="stylesheet" href="/styles-research.css">
+  <link id="theme-stylesheet" rel="stylesheet" href="/styles-document.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -25,6 +25,11 @@
         <div class="search-results hidden" id="search-results" role="listbox" aria-label="Stock search results"></div>
       </div>
       <div class="topbar-right">
+        <nav class="theme-switch" aria-label="Visual style">
+          <span>View:</span>
+          <button type="button" data-theme-choice="document" aria-pressed="true">Document</button>
+          <button type="button" data-theme-choice="research" aria-pressed="false">Terminal</button>
+        </nav>
         <span class="session-clock" id="clock"></span>
         <span class="mode-chip" id="mode-chip"><span class="status-dot"></span> CONNECTING</span>
       </div>

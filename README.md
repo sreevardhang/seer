@@ -2,18 +2,21 @@
 
 A focused, local stock tracking web app. Search symbols, inspect a quote and price chart, and keep a browser-local watchlist. No framework, build step, or package installation is needed; Node.js 18 or newer runs the static UI and a small API proxy.
 
-![Desktop preview of the warm research interface](./preview-research.png)
+![Desktop preview of Seer's document interface](./preview-document.png)
 
-[Mobile preview](./preview-research-mobile.png)
+[Document mobile](./preview-document-mobile.png) · [Terminal desktop](./preview-research.png) · [Terminal mobile](./preview-research-mobile.png)
 
-## Start
+Use **View: Document / Terminal** in the header to compare the two styles without changing stock data.
+
+## Clone and start
 
 ```powershell
+git clone https://github.com/sreevardhang/seer.git
 cd seer
 npm start
 ```
 
-Open <http://127.0.0.1:3000>. Without a key, the app runs in **sample mode** with six explicitly illustrative US stocks. Sample figures are invented for interface testing and are not market prices.
+Open <http://127.0.0.1:3000>. The only runtime requirement is Node.js 18 or newer; there are no package dependencies to install. Without a key, the app runs in **sample mode** with six explicitly illustrative US stocks. Sample figures are invented for interface testing and are not market prices.
 
 For API-backed quotes and arbitrary symbol search, create a [free Twelve Data account](https://twelvedata.com/pricing), then:
 
@@ -38,8 +41,9 @@ This is a local prototype. Twelve Data's current Basic plan describes **internal
 | --- | --- |
 | `server.mjs` | Local web server, API proxy, rate guard, in-memory cache, sample mode |
 | `public/index.html` | Semantic page structure |
-| `public/styles.css` | Original cool-tone layout, retained for comparison |
-| `public/styles-research.css` | Active warm research-terminal theme |
+| `public/styles.css` | Original cool-tone layout, retained as a base |
+| `public/styles-document.css` | Active plain document theme |
+| `public/styles-research.css` | Optional warm research-terminal theme |
 | `public/app.js` | Search, watchlist, quote, and SVG chart interactions |
 
 Run `npm test` for the API and cache checks.

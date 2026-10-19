@@ -162,6 +162,9 @@ function renderChart() {
   const series = state.series.filter(point => Number.isFinite(point.close));
   const chart = $('price-chart');
   chart.replaceChildren();
+  const styles = getComputedStyle(document.documentElement);
+  const palette = key => styles.getPropertyValue(`--chart-${key}`).trim();
+  const chartFont = document.documentElement.dataset.theme === 'document' ? 'Georgia, Times New Roman, serif' : 'Consolas, monospace';
   $('range-label').textContent = rangeNames[state.range];
   $('chart-note').textContent = state.mode === 'demo'
     ? 'Illustrative sample trend. Add a free API key to view actual price history.'
@@ -180,20 +183,22 @@ function renderChart() {
   const y = value => 16 + (1 - (value - min) / (max - min)) * 238;
   for (let line = 0; line < 4; line++) {
     const at = 22 + line * 74;
-    chart.append(svgElement('line', { x1: 8, y1: at, x2: 768, y2: at, stroke: '#58443f', 'stroke-width': 1, 'stroke-dasharray': '3 5' }));
-    const label = svgElement('text', { x: 796, y: at + 4, fill: '#a58d7a', 'font-size': 10, 'text-anchor': 'end', 'font-family': 'Consolas, monospace' });
+    chart.append(svgElement('line', { x1: 8, y1: at, x2: 768, y2: at, stroke: palette('grid'), 'stroke-width': 1, 'stroke-dasharray': '3 5' }));
+    const label = svgElement('text', { x: 796, y: at + 4, fill: palette('label'), 'font-size': 10, 'text-anchor': 'end', 'font-family': chartFont });
     label.textContent = money(max - (at - 16) / 238 * (max - min), state.quote?.currency).replace(/^[^0-9.-]+/, '');
     chart.append(label);
   }
   const points = series.map((point, index) => `${x(index).toFixed(2)},${y(point.close).toFixed(2)}`);
   const rising = series.at(-1).close >= series[0].close;
-  const color = rising ? '#d1b574' : '#d67e6e';
+  chart.append(svgElement('line', { x1: 8, y1: 270, x2: 768, y2: 270, stroke: palette('label'), 'stroke-width': 1 }));
+  chart.append(svgElement('line', { x1: 8, y1: 16, x2: 8, y2: 270, stroke: palette('label'), 'stroke-width': 1 }));
+  const color = rising ? palette('up') : palette('down');
   const gradient = svgElement('linearGradient', { id: 'chart-fill', x1: '0', y1: '0', x2: '0', y2: '1' });
   gradient.append(svgElement('stop', { offset: '0%', 'stop-color': color, 'stop-opacity': '.18' }), svgElement('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': '0' }));
   const defs = svgElement('defs', {}); defs.append(gradient); chart.append(defs);
   chart.append(svgElement('path', { d: `M ${points.join(' L ')} L 768,270 L 8,270 Z`, fill: 'url(#chart-fill)' }));
   chart.append(svgElement('polyline', { points: points.join(' '), fill: 'none', stroke: color, 'stroke-width': 2.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' }));
-  chart.append(svgElement('circle', { cx: x(series.length - 1), cy: y(series.at(-1).close), r: 4.2, fill: color, stroke: '#211c1e', 'stroke-width': 2 }));
+  chart.append(svgElement('circle', { cx: x(series.length - 1), cy: y(series.at(-1).close), r: 4.2, fill: color, stroke: palette('surface'), 'stroke-width': 2 }));
   chart.setAttribute('aria-label', `${state.symbol} price history, ${state.range}, from ${money(series[0].close, state.quote?.currency)} to ${money(series.at(-1).close, state.quote?.currency)}`);
   const difference = series.at(-1).close - series[0].close;
   const changePercent = series[0].close ? difference / series[0].close * 100 : null;
@@ -215,6 +220,17 @@ function setRange(range) {
     button.setAttribute('aria-pressed', String(active));
   }
   loadStock();
+}
+
+function setTheme(theme) {
+  const selected = theme === 'research' ? 'research' : 'document';
+  const href = selected === 'research' ? '/styles-research.css' : '/styles-document.css';
+  if ($('theme-stylesheet').getAttribute('href') === href) return;
+  document.documentElement.dataset.theme = selected;
+  document.querySelector('meta[name="theme-color"]').content = selected === 'research' ? '#171417' : '#ffffff';
+  for (const button of document.querySelectorAll('[data-theme-choice]')) button.setAttribute('aria-pressed', String(button.dataset.themeChoice === selected));
+  $('theme-stylesheet').onload = renderChart;
+  $('theme-stylesheet').href = href;
 }
 
 async function loadStock(refresh = false) {
@@ -365,6 +381,7 @@ document.addEventListener('keydown', event => {
 });
 document.addEventListener('click', event => { if (!event.target.closest('.search-wrap')) hideSearch(); });
 document.querySelectorAll('[data-range]').forEach(button => button.addEventListener('click', () => setRange(button.dataset.range)));
+document.querySelectorAll('[data-theme-choice]').forEach(button => button.addEventListener('click', () => setTheme(button.dataset.themeChoice)));
 $('refresh-button').addEventListener('click', () => loadStock(true));
 $('watch-button').addEventListener('click', () => {
   if (state.watchlist.includes(state.symbol)) state.watchlist = state.watchlist.filter(symbol => symbol !== state.symbol);

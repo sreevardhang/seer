@@ -15,6 +15,11 @@
   --cyan: #e7a76b;
   --amber: #e7a76b;
   --mono: Consolas, "SFMono-Regular", "Liberation Mono", monospace;
+  --chart-grid: #58443f;
+  --chart-label: #a58d7a;
+  --chart-up: #d1b574;
+  --chart-down: #d67e6e;
+  --chart-surface: #211c1e;
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
@@ -76,6 +81,9 @@ kbd { border: 1px solid #6a5047; border-radius: 0; color: #c4a087; background: #
 .search-result small { color: #ab9585; }
 .search-message { color: var(--muted); font: 12px var(--mono); }
 .topbar-right { gap: 20px; }
+.theme-switch { display: flex; align-items: center; gap: 8px; color: #a58d7a; font: 700 10px var(--mono); white-space: nowrap; }
+.theme-switch button { border: 0; background: none; padding: 0; color: #e7a76b; font: inherit; text-decoration: underline; }
+.theme-switch button[aria-pressed="true"] { color: #f0e6d9; text-decoration: none; cursor: default; }
 .session-clock { color: #d1b9a2; font: 700 12px var(--mono); letter-spacing: .04em; padding: 12px 14px; border-left: 1px solid #61483e; }
 .mode-chip { color: #f0ba78; font: 800 10px var(--mono); letter-spacing: .09em; }
 .mode-chip.live { color: var(--green); }
@@ -182,6 +190,8 @@ kbd { border: 1px solid #6a5047; border-radius: 0; color: #c4a087; background: #
   .brand-type strong { font-size: 13px; }
   .brand-type small { font-size: 7px; }
   .search-wrap { flex: 1 0 100%; width: 100%; }
+  .topbar-right { gap: 12px; }
+  .theme-switch { font-size: 9px; }
   .sidebar { padding: 0 0 11px; border-bottom: 1px solid #6b4f44; }
   .side-heading { min-height: 64px; padding: 10px 18px; border-bottom: 0; }
   .side-heading h2 { font-size: 13px; }
